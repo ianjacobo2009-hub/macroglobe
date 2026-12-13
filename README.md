@@ -17,7 +17,7 @@ Spin the Earth, click a country, and a panel explains its economy in plain Engli
 - **Taxes in detail:** corporate, top income, VAT and tariff rates, where each government's tax money comes from, and how that changed since 1990
 - **Rankings** for 37 indicators with filters and Excel download
 - **Compare** 2 to 6 countries side by side
-- **News in 20 languages**, translated into English and Spanish
+- **Economic news from 60+ languages**, refreshed every 15 minutes and translated into English and Spanish
 - **Countries** and **Topics** sections that read like articles, for people who'd rather not use the globe
 - English and Spanish, light and dark mode, works on phones
 - Optional Google sign-in to keep a watchlist and download data
@@ -28,7 +28,7 @@ Spin the Earth, click a country, and a panel explains its economy in plain Engli
 
 ## Data
 
-All free and public: IMF World Economic Outlook, World Bank, OECD Global Revenue Statistics, Tax Foundation, Harvard's Atlas of Economic Complexity, GDELT news and Natural Earth borders. Data refreshes on its own: news every hour, indicators weekly or monthly.
+All free and public: IMF World Economic Outlook, World Bank, OECD Global Revenue Statistics, Tax Foundation, Harvard's Atlas of Economic Complexity, GDELT news and Natural Earth borders. Data refreshes on its own: news every 15 minutes, indicators weekly or monthly.
 
 ## Built with
 
@@ -42,7 +42,7 @@ Next.js, TypeScript, Tailwind CSS, MapLibre GL, Apache ECharts, Supabase (Postgr
 
 **No free worldwide dataset for VAT exists.** The OECD covers its 38 members, and that's it. For the rest I read Wikipedia's tables carefully, mark those numbers as coming from Wikipedia, and show "Not available" when a country has a range instead of one rate.
 
-**APIs that push back.** The OECD's API rate-limits bursts and answers with errors if you ask for the wrong format. The IMF refuses requests from cloud servers. GDELT, the news source, asks for one request every 5 seconds and is often too busy to answer even then. Each job now spaces its requests, backs off and retries, and keeps the last good data instead of wiping it when a source is down. The latest fix (this week) keeps news for 30 days so a long GDELT outage doesn't leave countries with an empty news tab.
+**APIs that push back.** The OECD's API rate-limits bursts and answers with errors if you ask for the wrong format. The IMF refuses requests from cloud servers. The hardest one was news: GDELT's search API is so overloaded it refused almost every request, and countries ended up with empty news tabs. I stopped using the search API and switched to GDELT's raw files, which it publishes every 15 minutes: one of English articles and one translated from 65 languages. The job downloads both, keeps the stories tagged with several economy themes, files each one under the news site's country (or the country it talks about most) and caps how many any one country gets. It went from a couple of stories an hour to about a hundred every 15 minutes.
 
 **Showing outside images safely.** The site has a strict security policy that blocks images from other websites. Instead of loosening it, every news and country photo goes through the site's own image route, which checks the address, the file type and the size first.
 
